@@ -1,0 +1,174 @@
+/*
+ * Design tokens. Import once in your app:
+ *   import '@borbathulio/design-system/tokens.css';
+ * Theme: follows the OS by default; force one with <html data-theme="light|dark">.
+ * CSS custom properties pierce Shadow DOM, so every component reads these.
+ */
+:root {
+  /* Primitive palette */
+  --ds-blue-50: #eff6ff;
+  --ds-blue-100: #dbeafe;
+  --ds-blue-400: #60a5fa;
+  --ds-blue-500: #3b82f6;
+  --ds-blue-600: #2563eb;
+  --ds-blue-700: #1d4ed8;
+  --ds-gray-0: #ffffff;
+  --ds-gray-50: #f8fafc;
+  --ds-gray-100: #f1f5f9;
+  --ds-gray-200: #e2e8f0;
+  --ds-gray-300: #cbd5e1;
+  --ds-gray-400: #94a3b8;
+  --ds-gray-500: #64748b;
+  --ds-gray-600: #475569;
+  --ds-gray-700: #334155;
+  --ds-gray-800: #1e293b;
+  --ds-gray-900: #0f172a;
+  --ds-gray-950: #020617;
+  --ds-green-50: #f0fdf4;
+  --ds-green-400: #4ade80;
+  --ds-green-700: #15803d;
+  --ds-amber-50: #fffbeb;
+  --ds-amber-400: #fbbf24;
+  --ds-amber-700: #b45309;
+  --ds-red-50: #fef2f2;
+  --ds-red-400: #f87171;
+  --ds-red-600: #dc2626;
+  --ds-red-700: #b91c1c;
+  --ds-red-800: #991b1b;
+
+  /* Spacing (4px scale) */
+  --ds-space-0: 0;
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+  --ds-space-10: 2.5rem;
+  --ds-space-12: 3rem;
+
+  /* Typography */
+  --ds-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ds-font-family-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --ds-font-size-xs: 0.75rem;
+  --ds-font-size-sm: 0.875rem;
+  --ds-font-size-md: 1rem;
+  --ds-font-size-lg: 1.125rem;
+  --ds-font-size-xl: 1.25rem;
+  --ds-font-size-2xl: 1.5rem;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+  --ds-line-height-tight: 1.25;
+  --ds-line-height-normal: 1.5;
+
+  /* Radius, shadow, motion */
+  --ds-radius-sm: 0.25rem;
+  --ds-radius-md: 0.5rem;
+  --ds-radius-lg: 0.75rem;
+  --ds-radius-full: 9999px;
+  --ds-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.08);
+  --ds-shadow-md: 0 4px 12px rgb(15 23 42 / 0.12);
+  --ds-shadow-lg: 0 16px 40px rgb(15 23 42 / 0.2);
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 200ms;
+  --ds-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Semantic tokens — light theme */
+  color-scheme: light;
+  --ds-color-bg: var(--ds-gray-0);
+  --ds-color-bg-subtle: var(--ds-gray-50);
+  --ds-color-surface: var(--ds-gray-0);
+  --ds-color-surface-raised: var(--ds-gray-0);
+  --ds-color-border: var(--ds-gray-200);
+  --ds-color-border-strong: var(--ds-gray-400);
+  --ds-color-text: var(--ds-gray-900);
+  --ds-color-text-muted: var(--ds-gray-600);
+  --ds-color-text-on-accent: var(--ds-gray-0);
+  --ds-color-accent: var(--ds-blue-600);
+  --ds-color-accent-hover: var(--ds-blue-700);
+  --ds-color-accent-subtle: var(--ds-blue-50);
+  --ds-color-neutral-subtle: var(--ds-gray-100);
+  --ds-color-neutral-hover: var(--ds-gray-200);
+  --ds-color-success: var(--ds-green-700);
+  --ds-color-success-subtle: var(--ds-green-50);
+  --ds-color-warning: var(--ds-amber-700);
+  --ds-color-warning-subtle: var(--ds-amber-50);
+  --ds-color-danger: var(--ds-red-700);
+  --ds-color-danger-hover: var(--ds-red-800);
+  --ds-color-danger-subtle: var(--ds-red-50);
+  --ds-color-focus-ring: var(--ds-blue-500);
+  --ds-color-backdrop: rgb(15 23 42 / 0.5);
+}
+
+/* Dark theme: explicit opt-in, or OS preference unless light is forced. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ds-color-bg: var(--ds-gray-950);
+  --ds-color-bg-subtle: var(--ds-gray-900);
+  --ds-color-surface: var(--ds-gray-900);
+  --ds-color-surface-raised: var(--ds-gray-800);
+  --ds-color-border: var(--ds-gray-700);
+  --ds-color-border-strong: var(--ds-gray-500);
+  --ds-color-text: var(--ds-gray-50);
+  --ds-color-text-muted: var(--ds-gray-400);
+  --ds-color-text-on-accent: var(--ds-gray-950);
+  --ds-color-accent: var(--ds-blue-400);
+  --ds-color-accent-hover: var(--ds-blue-100);
+  --ds-color-accent-subtle: rgb(59 130 246 / 0.15);
+  --ds-color-neutral-subtle: var(--ds-gray-800);
+  --ds-color-neutral-hover: var(--ds-gray-700);
+  --ds-color-success: var(--ds-green-400);
+  --ds-color-success-subtle: rgb(74 222 128 / 0.12);
+  --ds-color-warning: var(--ds-amber-400);
+  --ds-color-warning-subtle: rgb(251 191 36 / 0.12);
+  --ds-color-danger: var(--ds-red-400);
+  --ds-color-danger-hover: var(--ds-red-50);
+  --ds-color-danger-subtle: rgb(248 113 113 / 0.12);
+  --ds-color-focus-ring: var(--ds-blue-400);
+  --ds-color-backdrop: rgb(2 6 23 / 0.7);
+  --ds-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --ds-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  --ds-shadow-lg: 0 16px 40px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ds-color-bg: var(--ds-gray-950);
+    --ds-color-bg-subtle: var(--ds-gray-900);
+    --ds-color-surface: var(--ds-gray-900);
+    --ds-color-surface-raised: var(--ds-gray-800);
+    --ds-color-border: var(--ds-gray-700);
+    --ds-color-border-strong: var(--ds-gray-500);
+    --ds-color-text: var(--ds-gray-50);
+    --ds-color-text-muted: var(--ds-gray-400);
+    --ds-color-text-on-accent: var(--ds-gray-950);
+    --ds-color-accent: var(--ds-blue-400);
+    --ds-color-accent-hover: var(--ds-blue-100);
+    --ds-color-accent-subtle: rgb(59 130 246 / 0.15);
+    --ds-color-neutral-subtle: var(--ds-gray-800);
+    --ds-color-neutral-hover: var(--ds-gray-700);
+    --ds-color-success: var(--ds-green-400);
+    --ds-color-success-subtle: rgb(74 222 128 / 0.12);
+    --ds-color-warning: var(--ds-amber-400);
+    --ds-color-warning-subtle: rgb(251 191 36 / 0.12);
+    --ds-color-danger: var(--ds-red-400);
+    --ds-color-danger-hover: var(--ds-red-50);
+    --ds-color-danger-subtle: rgb(248 113 113 / 0.12);
+    --ds-color-focus-ring: var(--ds-blue-400);
+    --ds-color-backdrop: rgb(2 6 23 / 0.7);
+    --ds-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --ds-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+    --ds-shadow-lg: 0 16px 40px rgb(0 0 0 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0ms;
+    --ds-duration-normal: 0ms;
+  }
+}

@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introduction" />
+
+# DS — Lit Web Components Design System
+
+A small, accessible and themeable design system built with **[Lit](https://lit.dev)**, **TypeScript** and native **Web Components**.
+Because the components are standard custom elements, they work in any framework — React, Angular, Vue, Svelte — or with no framework at all.
+
+## Highlights
+
+- **Framework-agnostic** — standard Custom Elements with Shadow DOM.
+- **Design tokens** — colors, spacing, typography, radius, shadow and motion as CSS custom properties.
+- **Light & dark themes** — follows the OS preference, or force one with `data-theme`. Try the theme switcher in the toolbar.
+- **Accessible** — native elements first, WAI-ARIA patterns, full keyboard support, visible focus rings, reduced-motion support. Every story is checked with axe.
+- **Form-associated** — inputs use `ElementInternals`, so they submit with native `<form>`s.
+- **Tested** — unit tests with Vitest.
+
+## Install
+
+```bash
+npm install @borbathulio/design-system
+```
+
+```js
+import '@borbathulio/design-system/tokens.css';
+import '@borbathulio/design-system'; // registers every component
+// or only what you need:
+import '@borbathulio/design-system/components/button';
+```
+
+```html
+<ds-button variant="primary">Save</ds-button>
+```
+
+## Theming
+
+```html
+<html data-theme="dark">
+```
+
+Override any token to brand the system:
+
+```css
+:root {
+  --ds-color-accent: #7c3aed;
+  --ds-radius-md: 0;
+}
+```

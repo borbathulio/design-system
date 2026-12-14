@@ -1,0 +1,11 @@
+body {
+  background: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  transition: background-color 0.2s;
+}
+/* Docs pages follow the theme too */
+.sb-show-main,
+.docs-story {
+  background: var(--ds-color-bg) !important;
+}
