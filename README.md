@@ -49,6 +49,12 @@ The components are standard Custom Elements, so they work in **React, Angular, V
 npm install @borbathulio/design-system
 ```
 
+Not on npm yet? Install straight from GitHub (the `prepare` script builds it):
+
+```bash
+npm install github:borbathulio/design-system
+```
+
 ```js
 // 1. Load the design tokens once
 import '@borbathulio/design-system/tokens.css';
